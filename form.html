@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration form</title>
+    <style>
+        body{
+           display: flex;
+           flex-direction: column;
+           align-items:center ;
+        }
+    </style>
+</head>
+<body>
+    <h1>Registration form</h1>
+    <form onsubmit="return checkValidations()">
+        <label for name="name">Name:</label>
+        <input type="text" name="name"><br>
+        <label for name="email">Email:</label>
+        <input type="text" name="email"><br>
+        <label for name="password">Password:</label>
+        <input type="password" name="password"><br>
+        <label for name="Cpassword">Confirm Password:</label>
+        <input type="password" name="Cpassword"><br>
+        <label for name="no">Phone no:</label>
+        <input type="text" name="no"><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+<script>
+    function checkValidations(){
+        let name=document.getElementsByName("name").value;
+        let mail=document.getElementsByName("email").value;
+        let pwd=document.getElementsByName("password").value;
+        let  cpwd=document.getElementsByName("Cpassword").value;
+        let no=document.getElementsByName("no").value;
+        if(name.length<3){
+            alert("Name Should be atleast 3 characters");
+            return false;
+        }
+        if(!mail.includes("@")){
+            alert("Invalid email");
+            return false;
+        }
+        if(pwd.length<8){
+            alert("Password should be atleast 8 characters");
+            return false;
+        }
+        if(cpwd!==pwd){
+            alert("pasword not matching");
+            return false;
+        }
+        if(no.isNaN()){
+            alert("Enter valid phone number");
+            return false;
+        }
+    }
+</script>
+</html>

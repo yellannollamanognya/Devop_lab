@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e4f1ee;--card:#fffdf6;--ink:#0d3138;--soft:#4f6d72;--line:#bdd5d1;--blue:#10699b;--green:#0f8a6c;--gold:#d9a521;--bad:#b3263e}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#061c22;--card:#0d2a31;--ink:#e9f6f2;--soft:#9dbdbd;--line:#285059;--blue:#4cb4e6;--green:#3fd0a5;--gold:#f0c24b;--bad:#ff8496}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;padding:24px 14px;display:grid;place-items:center;font-family:'Nunito Sans',sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 15% 10%,#1aa58944,transparent 45%),radial-gradient(circle at 90% 85%,#1470b044,transparent 45%),var(--bg)}
+main{width:min(470px,100%);background:var(--card);border:2px solid var(--gold);border-radius:230px 230px 24px 24px;padding:26px 30px 30px;box-shadow:0 0 0 7px var(--card),0 0 0 9px var(--gold),0 30px 60px #0005}
+#tail{display:block;width:100%;height:auto;overflow:visible}
+.feather{transform-origin:200px 195px;transform:rotate(0) scale(.45);opacity:.25;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+h1{font:800 2rem 'Fraunces',serif;text-align:center;margin-top:8px}
+.sub{text-align:center;color:var(--soft);margin:4px 0 20px}
+label,legend{display:block;font-weight:700;margin-bottom:5px}
+.field{margin-bottom:14px;border:0}
+input[type=text],input[type=email],input[type=tel],input[type=password]{width:100%;padding:12px 14px;font:600 1rem 'Nunito Sans',sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px #1a8cc433}
+.ok input[type]:not([type=radio]){border-color:var(--green)}
+.err input[type]:not([type=radio]){border-color:var(--bad)}
+.msg{display:block;min-height:1.1em;font-size:.82rem;color:var(--bad);margin-top:3px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{margin:0;cursor:pointer;font-weight:600}
+.pills input{position:absolute;opacity:0}
+.pills span{display:block;padding:8px 15px;border:2px solid var(--line);border-radius:99px;transition:.2s}
+.pills input:checked+span{background:linear-gradient(120deg,#0f8a6c,#10699b);border-color:var(--gold);color:#fff}
+.pills input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{position:relative}
+.wrap input{padding-right:70px!important}
+.eye{position:absolute;right:8px;top:50%;translate:0 -50%;border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;padding:6px}
+.meter{height:6px;border-radius:9px;background:var(--line);margin-top:7px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:.4s}
+.go{width:100%;margin-top:6px;padding:15px;border:2px solid var(--gold);border-radius:14px;cursor:pointer;color:#fff;font:800 1.15rem 'Fraunces',serif;background:linear-gradient(100deg,#0f8a6c,#10699b,#3b3a98,#0f8a6c);background-size:300%;transition:background-position .7s,transform .15s}
+.go:hover{background-position:100%}
+.go:active{transform:scale(.98)}
+#done{display:none;text-align:center}
+#done button{margin-top:20px}
+.spark{position:fixed;top:-20px;width:10px;height:16px;border-radius:50% 50% 50% 0;pointer-events:none;animation:fall 2.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:420px){main{padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.spark{display:none}}
+</style>
+</head>
+<body>
+<main>
+<svg id="tail" viewBox="0 0 400 220" aria-hidden="true">
+ <g id="fan"></g>
+ <path d="M200 205c-30-5-30-45-6-62 14-10 12-25 4-36-6-14 14-24 22-10l14 6-14 4c4 18 10 28 4 46 18 20 8 52-24 52z" fill="#1463a5" stroke="#d9a521" stroke-width="2"/>
+ <circle cx="208" cy="100" r="2.5" fill="#fff"/>
+ <path d="M204 93l-8-17M208 92V73M212 93l8-16" stroke="#d9a521" stroke-width="2"/>
+ <g fill="#0f8a6c"><circle cx="196" cy="75" r="4"/><circle cx="208" cy="71" r="4"/><circle cx="221" cy="76" r="4"/></g>
+</svg>
+
+<form id="form" novalidate>
+ <h1>Create your account</h1>
+ <p class="sub">Fill each field to open the peacock’s feathers.</p>
+
+ <div class="field"><label for="email">Email ID</label>
+  <input type="email" id="email" autocomplete="email" placeholder="you@example.com"><small class="msg"></small></div>
+
+ <fieldset class="field"><legend>Gender</legend>
+  <div class="pills">
+   <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+   <label><input type="radio" name="gender" value="Male"><span>Male</span></label>
+   <label><input type="radio" name="gender" value="Other"><span>Other</span></label>
+   <label><input type="radio" name="gender" value="Not said"><span>Prefer not to say</span></label>
+  </div><small class="msg"></small></fieldset>
+
+ <div class="field"><label for="mobile">Mobile number</label>
+  <input type="tel" id="mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number"><small class="msg"></small></div>
+
+ <div class="field"><label for="username">Username</label>
+  <input type="text" id="username" autocomplete="username" placeholder="4–16 letters, numbers or _"><small class="msg"></small></div>
+
+ <div class="field"><label for="password">Password</label>
+  <div class="wrap"><input type="password" id="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="eye">Show</button></div>
+  <div class="meter"><i id="bar"></i></div><small class="msg"></small></div>
+
+ <div class="field"><label for="confirm">Confirm password</label>
+  <div class="wrap"><input type="password" id="confirm" autocomplete="new-password" placeholder="Type it again"><button type="button" class="eye">Show</button></div>
+  <small class="msg"></small></div>
+
+ <button class="go">Create account</button>
+</form>
+
+<section id="done" aria-live="polite">
+ <h1>Account created</h1>
+ <p class="sub" id="hello"></p>
+ <button class="go" id="again">Register another person</button>
+</section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const form = $('#form');
+
+// Draw the peacock tail: one feather per field, plus one extra
+const fan = $('#fan');
+for (let i = 0; i < 7; i++) {
+  fan.innerHTML += `<g class="feather">
+    <path d="M200 195Q170 110 200 20Q230 110 200 195" fill="#0f8a6c" stroke="#d9a521" stroke-width="1.5"/>
+    <ellipse cx="200" cy="55" rx="17" ry="23" fill="#d9a521"/>
+    <ellipse cx="200" cy="58" rx="12" ry="16" fill="#1bb5b0"/>
+    <ellipse cx="200" cy="62" rx="7" ry="10" fill="#232a7c"/></g>`;
+}
+const feathers = document.querySelectorAll('.feather');
+const order = [3, 2, 4, 1, 5, 0, 6];
+
+const rules = {
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Enter an email like name@example.com',
+  gender: v => !!v || 'Choose one option',
+  mobile: v => /^[6-9]\d{9}$/.test(v) || 'Enter 10 digits starting with 6, 7, 8 or 9',
+  username: v => /^\w{4,16}$/.test(v) || 'Use 4–16 letters, numbers or _',
+  password: v => /^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(v) || 'Use 8+ characters with a letter and a number',
+  confirm: v => (v !== '' && v === $('#password').value) || 'Passwords do not match'
+};
+const value = k => k === 'gender'
+  ? (document.querySelector('[name=gender]:checked') || {}).value || ''
+  : $('#' + k).value;
+const box = k => (k === 'gender' ? $('[name=gender]') : $('#' + k)).closest('.field');
+const touched = new Set();
+
+function check() {
+  let good = 0;
+  for (const k in rules) {
+    const r = rules[k](value(k)), f = box(k), show = touched.has(k);
+    f.classList.toggle('ok', r === true);
+    f.classList.toggle('err', show && r !== true);
+    f.querySelector('.msg').textContent = show && r !== true ? r : '';
+    if (r === true) good++;
+  }
+  const open = good === 6 ? 7 : good;
+  order.forEach((n, i) => {
+    const on = i < open;
+    feathers[n].style.transform = `rotate(${(n - 3) * 27}deg) scale(${on ? 1 : .45})`;
+    feathers[n].style.opacity = on ? 1 : .25;
+  });
+  const p = value('password');
+  const s = [p.length >= 8, /[A-Z]/.test(p) && /[a-z]/.test(p), /\d/.test(p), /[^A-Za-z0-9]/.test(p)].filter(Boolean).length;
+  $('#bar').style.cssText = `width:${s * 25}%;background:${['#b3263e', '#b3263e', '#e07b22', '#d9a521', '#0f8a6c'][s]}`;
+  return good === 6;
+}
+
+form.addEventListener('input', e => {
+  if (e.target.id === 'mobile') e.target.value = e.target.value.replace(/\D/g, '');
+  if (e.target.name === 'gender') touched.add('gender');
+  check();
+});
+form.addEventListener('focusout', e => {
+  if (rules[e.target.id] && e.target.value) { touched.add(e.target.id); check(); }
+});
+
+document.querySelectorAll('.eye').forEach(b => b.onclick = () => {
+  const i = b.previousElementSibling;
+  i.type = i.type === 'password' ? 'text' : 'password';
+  b.textContent = i.type === 'password' ? 'Show' : 'Hide';
+});
+
+form.onsubmit = e => {
+  e.preventDefault();
+  Object.keys(rules).forEach(k => touched.add(k));
+  if (!check()) { $('.err input').focus(); return; }
+  form.style.display = 'none';
+  $('#done').style.display = 'block';
+  $('#hello').textContent = `Welcome, ${value('username')}!`;
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('i');
+    c.className = 'spark';
+    c.style.cssText = `left:${Math.random() * 100}vw;animation-delay:${Math.random()}s;background:${['#d9a521', '#0f8a6c', '#10699b', '#1bb5b0'][i % 4]}`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+};
+
+$('#again').onclick = () => {
+  form.reset(); touched.clear(); check();
+  document.querySelectorAll('.wrap input').forEach(i => i.type = 'password');
+  document.querySelectorAll('.eye').forEach(b => b.textContent = 'Show');
+  $('#done').style.display = 'none';
+  form.style.display = 'block';
+};
+check();
+</script>
+</body>
+</html>
